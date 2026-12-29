@@ -1,15 +1,19 @@
 import { useState } from 'react';
 import {
+  CalendarCheck,
   ChevronDown,
   ClipboardList,
   FileCheck2,
   HeartPulse,
   ShieldCheck,
+  Stethoscope,
 } from 'lucide-react';
 import PageHero from '../components/ui/PageHero';
 import SectionHeading from '../components/ui/SectionHeading';
 import ContactCTA from '../components/ui/ContactCTA';
 import { IMAGES, PATIENT_FAQS, PATIENT_JOURNEY } from '../data/doctorData';
+
+const STEP_ICONS = [ClipboardList, Stethoscope, HeartPulse, CalendarCheck];
 
 const CHECKLIST = [
   'Previous X-rays, MRI/CT scans, and printed radiology reports',
@@ -43,31 +47,59 @@ export default function PatientInfoPage() {
       />
 
       {/* Patient Journey */}
-      <section className="py-12 sm:py-16">
+      <section className="bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            align="center"
-            eyebrow="Step-by-Step"
-            title="Your Care"
-            highlight="Journey"
-            subtitle="Every patient receives structured, transparent guidance from first evaluation through long-term joint follow-up."
-          />
+          <div className="mx-auto max-w-3xl text-center">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#f7d8c6] bg-[#fff5ef] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#e25d1d]">
+              <ClipboardList className="h-3.5 w-3.5" />
+              <span>Step-by-Step Care Process</span>
+            </div>
 
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {PATIENT_JOURNEY.map((item) => (
-              <div
-                key={item.step}
-                className="card-elevated relative rounded-3xl p-7"
-              >
-                <span className="font-heading text-4xl font-extrabold text-teal-100">
-                  {item.step}
-                </span>
-                <h3 className="mt-3 text-lg font-bold text-navy-900">{item.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                  {item.description}
-                </p>
-              </div>
-            ))}
+            <h2 className="mt-4 font-heading text-[30px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#0c1a2b] sm:text-[40px] lg:text-[44px]">
+              Your Care <span className="text-[#e25d1d]">Journey</span>
+            </h2>
+
+            <p className="mx-auto mt-3.5 max-w-2xl text-[14.5px] leading-[1.68] text-slate-600 sm:text-[16px]">
+              Every patient receives structured, transparent guidance from first
+              evaluation through long-term joint follow-up.
+            </p>
+          </div>
+
+          <div className="mt-12 overflow-hidden rounded-3xl border border-slate-200/85 bg-white shadow-[0_14px_40px_-24px_rgba(12,26,43,0.16)]">
+            <div className="grid divide-y divide-slate-200/80 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+              {PATIENT_JOURNEY.map((item, idx) => {
+                const Icon = STEP_ICONS[idx % STEP_ICONS.length];
+                return (
+                  <div
+                    key={item.step}
+                    className={`group relative flex flex-col p-7 transition-all duration-300 hover:bg-[#fff5ed] sm:p-8 ${
+                      idx % 2 === 1 ? 'sm:border-l sm:border-slate-200/80 lg:border-l-0' : ''
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#e25d1d] to-[#f7b259] transition-transform duration-300 group-hover:scale-x-100"
+                    />
+
+                    <span className="text-[11px] font-bold tracking-[0.08em] text-[#4c7ea0] transition-colors duration-300 group-hover:text-[#e25d1d]">
+                      {item.step}
+                    </span>
+
+                    <div className="mt-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#f5e3d3] bg-[#fff5ec] text-[#095875] shadow-[0_4px_14px_-8px_rgba(226,93,29,0.25)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-[#e25d1d] group-hover:bg-[#e25d1d] group-hover:text-white group-hover:shadow-[0_10px_22px_-10px_rgba(226,93,29,0.55)]">
+                      <Icon className="h-6 w-6" />
+                    </div>
+
+                    <h3 className="mt-5 font-heading text-[17px] font-bold leading-snug text-[#0c1a2b] transition-colors duration-300 group-hover:text-[#c84b11]">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-2.5 text-[13.5px] leading-[1.65] text-slate-600 transition-colors duration-300 group-hover:text-[#4a372a]">
+                      {item.description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

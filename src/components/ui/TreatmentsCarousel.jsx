@@ -238,7 +238,7 @@ export default function TreatmentsCarousel({ treatments = [], autoPlayMs = 2600 
         onTouchCancel={() => {
           isHoveringCardsRef.current = false;
         }}
-        className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-3 pl-4 pr-6 sm:gap-6 sm:pl-6 sm:pr-10 lg:mt-12 lg:pl-[max(2rem,calc((100vw-1340px)/2+2rem))] lg:pr-12"
+        className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-8 overflow-x-auto scroll-smooth scroll-px-4 px-4 pb-3 sm:gap-6 sm:scroll-px-0 sm:pl-6 sm:pr-10 lg:mt-12 lg:pl-[max(2rem,calc((100vw-1340px)/2+2rem))] lg:pr-12"
       >
         {orderedTreatments.map((treatment) => {
           const media = CARD_MEDIA_OVERRIDES[treatment.slug] || {
@@ -251,7 +251,7 @@ export default function TreatmentsCarousel({ treatments = [], autoPlayMs = 2600 
             <Link
               key={treatment.slug}
               to={`/treatments/${treatment.slug}`}
-              className={`group relative h-[410px] w-[78vw] max-w-[330px] shrink-0 snap-start overflow-hidden rounded-[22px] ${media.surface} shadow-[0_20px_44px_-26px_rgba(12,26,43,0.4)] sm:h-[450px] sm:w-[320px] sm:max-w-none lg:h-[475px] lg:w-[340px] xl:w-[360px]`}
+              className={`group relative h-[410px] w-full shrink-0 snap-center overflow-hidden rounded-[22px] ${media.surface} shadow-[0_20px_44px_-26px_rgba(12,26,43,0.4)] sm:h-[450px] sm:w-[320px] sm:snap-start lg:h-[475px] lg:w-[340px] xl:w-[360px]`}
             >
               {/* Soft Studio Key Light for cutout card */}
               {media.isCutout && (

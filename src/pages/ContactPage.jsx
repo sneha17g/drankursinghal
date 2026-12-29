@@ -107,10 +107,15 @@ export default function ContactPage() {
             <div className="mt-6 flex flex-wrap gap-3">
               <a
                 href={`tel:${DOCTOR_INFO.contact.clinicPhoneDial}`}
-                className="btn-sheen inline-flex items-center gap-2 rounded-full bg-navy-900 px-5 py-2.5 text-xs font-semibold text-white hover:bg-teal-700 sm:text-sm"
+                className="btn-sheen btn-roll inline-flex items-center gap-2 rounded-full bg-navy-900 px-5 py-2.5 text-xs font-semibold text-white hover:bg-teal-700 sm:text-sm"
               >
                 <Phone className="h-4 w-4" />
-                <span>{DOCTOR_INFO.contact.clinicPhone}</span>
+                <span className="btn-roll-window">
+                  <span className="btn-roll-track">
+                    <span className="btn-roll-text">{DOCTOR_INFO.contact.clinicPhone}</span>
+                    <span className="btn-roll-text" aria-hidden="true">{DOCTOR_INFO.contact.clinicPhone}</span>
+                  </span>
+                </span>
               </a>
               <button
                 type="button"
@@ -161,10 +166,15 @@ export default function ContactPage() {
             <div className="mt-6 flex flex-wrap gap-3">
               <a
                 href={`tel:${DOCTOR_INFO.contact.phoneDial}`}
-                className="btn-sheen inline-flex items-center gap-2 rounded-full bg-medical-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-navy-900 sm:text-sm"
+                className="btn-sheen btn-roll inline-flex items-center gap-2 rounded-full bg-medical-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-navy-900 sm:text-sm"
               >
                 <Phone className="h-4 w-4" />
-                <span>{DOCTOR_INFO.contact.phone}</span>
+                <span className="btn-roll-window">
+                  <span className="btn-roll-track">
+                    <span className="btn-roll-text">{DOCTOR_INFO.contact.phone}</span>
+                    <span className="btn-roll-text" aria-hidden="true">{DOCTOR_INFO.contact.phone}</span>
+                  </span>
+                </span>
               </a>
               <button
                 type="button"
@@ -359,10 +369,15 @@ export default function ContactPage() {
 
                     <button
                       type="submit"
-                      className="btn-sheen inline-flex items-center justify-center gap-2 rounded-full bg-navy-900 px-8 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-700 cursor-pointer"
+                      className="btn-sheen btn-roll inline-flex items-center justify-center gap-2 rounded-full bg-navy-900 px-8 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-700 cursor-pointer"
                     >
                       <Send className="h-4 w-4" />
-                      <span>Send Inquiry</span>
+                      <span className="btn-roll-window">
+                        <span className="btn-roll-track">
+                          <span className="btn-roll-text">Send Inquiry</span>
+                          <span className="btn-roll-text" aria-hidden="true">Send Inquiry</span>
+                        </span>
+                      </span>
                     </button>
                   </form>
                 )}

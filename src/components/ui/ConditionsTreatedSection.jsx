@@ -498,10 +498,15 @@ export default function ConditionsTreatedSection() {
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/80 pt-5">
                 <Link
                   to="/book-appointment"
-                  className="btn-sheen inline-flex items-center gap-2 rounded-full bg-[#095875] px-6 py-3 text-[12.5px] font-bold uppercase tracking-[0.05em] text-white transition hover:bg-[#074760]"
+                  className="btn-sheen btn-roll inline-flex items-center gap-2 rounded-full bg-[#095875] px-6 py-3 text-[12.5px] font-bold uppercase tracking-[0.05em] text-white transition hover:bg-[#074760]"
                 >
                   <Calendar className="h-4 w-4" />
-                  <span>Book Consultation</span>
+                  <span className="btn-roll-window">
+                    <span className="btn-roll-track">
+                      <span className="btn-roll-text">Book Consultation</span>
+                      <span className="btn-roll-text" aria-hidden="true">Book Consultation</span>
+                    </span>
+                  </span>
                 </Link>
                 <span className="text-[12px] text-slate-500">
                   Guide only &mdash; consult in person for diagnosis.

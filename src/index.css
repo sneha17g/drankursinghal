@@ -3,6 +3,7 @@
 @theme {
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-satoshi: 'Satoshi', 'Inter', sans-serif;
   --font-serif: 'Playfair Display', Georgia, serif;
 
   /* Refined Clinical Navy, Royal Blue & Soft Teal Palette */
@@ -51,6 +52,17 @@
     font-family: var(--font-heading);
     letter-spacing: -0.02em;
   }
+}
+
+/* Hero Satoshi font utility (applies to headings & body text inside hero) */
+.font-hero-satoshi,
+.font-hero-satoshi h1,
+.font-hero-satoshi h2,
+.font-hero-satoshi h3,
+.font-hero-satoshi p,
+.font-hero-satoshi a,
+.font-hero-satoshi span {
+  font-family: 'Satoshi', 'Inter', sans-serif;
 }
 
 /* Custom subtle surfaces & gradients */

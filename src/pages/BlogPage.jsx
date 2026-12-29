@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { X } from 'lucide-react';
+import { BookOpen, X } from 'lucide-react';
 import PageHero from '../components/ui/PageHero';
 import BlogCard from '../components/ui/BlogCard';
 import AppointmentButton from '../components/ui/AppointmentButton';
@@ -34,26 +34,57 @@ export default function BlogPage() {
             />
           </div>
         }
-      >
-        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setSelected(cat)}
-              className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition-all cursor-pointer sm:text-sm ${
-                selected === cat
-                  ? 'bg-navy-900 text-white shadow-sm'
-                  : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-600 hover:text-teal-700'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-      </PageHero>
+      />
 
-      <section className="py-11 sm:py-14">
+      {/* Clean Centered Header + Pill Filter Tabs (outside Hero) */}
+      <section className="bg-white pt-12 pb-2 sm:pt-16 sm:pb-4">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#f7d8c6] bg-[#fff5ef] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#e25d1d]">
+              <BookOpen className="h-3.5 w-3.5" />
+              <span>Patient Knowledge Hub</span>
+            </div>
+
+            <h2 className="mt-4 font-heading text-[30px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#0c1a2b] sm:text-[40px] lg:text-[44px]">
+              Articles &amp; Guidance on{' '}
+              <span className="text-[#e25d1d]">Joint Health</span>
+            </h2>
+
+            <p className="mx-auto mt-3.5 max-w-2xl text-[14.5px] leading-[1.68] text-slate-600 sm:text-[16px]">
+              Read evidence-based guides on surgical options, recovery milestones,
+              and everyday mobility care from Dr. Ankur Singhal.
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Blog categories"
+            className="no-scrollbar mt-8 flex items-center gap-2.5 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center sm:gap-3 sm:overflow-visible"
+          >
+            {CATEGORIES.map((cat) => {
+              const isSelected = selected === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setSelected(cat)}
+                  className={`shrink-0 cursor-pointer rounded-full px-6 py-2.5 text-[13.5px] font-bold transition-all duration-200 sm:px-7 sm:py-3 sm:text-[14px] ${
+                    isSelected
+                      ? 'bg-[#e25d1d] text-white shadow-[0_8px_20px_-8px_rgba(226,93,29,0.55)]'
+                      : 'border border-slate-200/90 bg-white text-[#0f2238] shadow-[0_2px_8px_-4px_rgba(15,34,56,0.06)] hover:border-[#e25d1d]/50 hover:text-[#e25d1d]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-8 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
             {posts.map((post) => (

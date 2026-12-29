@@ -70,9 +70,14 @@ export default function AboutPage() {
             </AppointmentButton>
             <a
               href="#qualifications"
-              className="btn-sheen inline-flex items-center gap-2 rounded-full border border-navy-900/15 bg-white px-6 py-3.5 text-sm font-semibold text-navy-900 shadow-xs hover:border-teal-600 hover:text-teal-700"
+              className="btn-sheen btn-roll inline-flex items-center gap-2 rounded-full border border-navy-900/15 bg-white px-6 py-3.5 text-sm font-semibold text-navy-900 shadow-xs hover:border-teal-600 hover:text-teal-700"
             >
-              <span>Jump to Qualifications</span>
+              <span className="btn-roll-window">
+                <span className="btn-roll-track">
+                  <span className="btn-roll-text">Jump to Qualifications</span>
+                  <span className="btn-roll-text" aria-hidden="true">Jump to Qualifications</span>
+                </span>
+              </span>
             </a>
           </>
         }

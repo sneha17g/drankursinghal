@@ -146,7 +146,7 @@ export default function HomePage() {
   return (
     <div ref={pageRef} className="overflow-x-clip bg-white">
       {/* 1. CLEAN CLINICAL HERO SECTION (matches reference layout) */}
-      <section className="hero-section relative overflow-hidden bg-white pt-4 sm:pt-6 lg:pt-2">
+      <section className="hero-section font-hero-satoshi relative overflow-hidden bg-white pt-4 sm:pt-6 lg:pt-2">
         <div className="relative mx-auto w-full max-w-[1340px] px-4 sm:px-6 lg:px-8">
           <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-4">
             {/* Left Content Column */}
@@ -156,7 +156,7 @@ export default function HomePage() {
                 <br className="hidden sm:block" />{' '}Surgeon in Raipur
               </p>
 
-              <h1 className="hero-stagger mt-3.5 font-heading text-[30px] font-extrabold leading-[1.13] tracking-[-0.025em] text-[#111827] sm:text-[40px] lg:text-[37px] xl:text-[44px]">
+              <h1 className="hero-stagger mt-3.5 text-[30px] font-bold leading-[1.13] tracking-[-0.025em] text-[#111827] sm:text-[40px] lg:text-[37px] xl:text-[44px]">
                 Advanced Knee &amp; Hip Replacement with{' '}
                 <span className="text-[#095875]">Faster Recovery</span> and{' '}
                 <span className="text-[#095875]">Minimum Cut Precision</span>
@@ -172,15 +172,25 @@ export default function HomePage() {
               <div className="hero-stagger mt-7 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-3.5">
                 <Link
                   to="/book-appointment"
-                  className="btn-sheen inline-flex items-center justify-center rounded-full bg-[#095875] px-6 py-3 text-[12px] font-bold uppercase tracking-[0.06em] text-white shadow-[0_12px_26px_-10px_rgba(9,88,117,0.55)] transition hover:bg-[#074760] sm:px-7 sm:py-3.5 sm:text-[12.5px]"
+                  className="btn-sheen btn-roll inline-flex items-center justify-center rounded-full bg-[#095875] px-6 py-3 text-[12px] font-bold uppercase tracking-[0.06em] text-white shadow-[0_12px_26px_-10px_rgba(9,88,117,0.55)] transition hover:bg-[#074760] sm:px-7 sm:py-3.5 sm:text-[12.5px]"
                 >
-                  Book Consultation
+                  <span className="btn-roll-window">
+                    <span className="btn-roll-track">
+                      <span className="btn-roll-text">Book Consultation</span>
+                      <span className="btn-roll-text" aria-hidden="true">Book Consultation</span>
+                    </span>
+                  </span>
                 </Link>
                 <a
                   href={`tel:${DOCTOR_INFO.contact.clinicPhoneDial}`}
-                  className="btn-sheen inline-flex items-center justify-center rounded-full border border-[#095875] bg-white px-6 py-3 text-[12px] font-bold uppercase tracking-[0.06em] text-[#095875] transition hover:bg-[#f3f9fb] sm:px-7 sm:py-3.5 sm:text-[12.5px]"
+                  className="btn-sheen btn-roll inline-flex items-center justify-center rounded-full border border-[#095875] bg-white px-6 py-3 text-[12px] font-bold uppercase tracking-[0.06em] text-[#095875] transition hover:bg-[#f3f9fb] sm:px-7 sm:py-3.5 sm:text-[12.5px]"
                 >
-                  Call Now
+                  <span className="btn-roll-window">
+                    <span className="btn-roll-track">
+                      <span className="btn-roll-text">Call Now</span>
+                      <span className="btn-roll-text" aria-hidden="true">Call Now</span>
+                    </span>
+                  </span>
                 </a>
               </div>
             </div>
@@ -300,9 +310,9 @@ export default function HomePage() {
       </section>
 
       {/* 2. ATTACHED FRAMED METRICS BAND (matches reference layout) */}
-      <section className="relative z-20 -mt-px bg-white pb-6 sm:pb-8">
+      <section className="relative z-20 -mt-px bg-white pb-4 sm:pb-5">
         <div className="mx-auto max-w-[1340px] px-4 sm:px-6 lg:px-8">
-          <div className="overflow-hidden rounded-[16px] border-[1.5px] border-[#095875] bg-white shadow-[0_18px_46px_-24px_rgba(9,88,117,0.22)]">
+          <div className="overflow-hidden rounded-[14px] border-[1.5px] border-[#095875] bg-white shadow-[0_14px_36px_-22px_rgba(9,88,117,0.22)]">
             <div className="grid grid-cols-2 divide-y divide-slate-200 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
               {DOCTOR_INFO.verifiedStats.map((stat, idx) => {
                 const statIcons = [BriefcaseMedical, Award, Building2, BookOpen];
@@ -310,15 +320,15 @@ export default function HomePage() {
                 return (
                   <div
                     key={stat.label}
-                    className={`flex flex-col items-center px-4 py-6 text-center sm:px-6 sm:py-8 ${
+                    className={`flex flex-col items-center px-3 py-3.5 text-center sm:px-5 sm:py-4 ${
                       idx % 2 === 1 ? 'border-l border-slate-200 lg:border-l-0' : ''
                     }`}
                   >
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#095875] text-white shadow-[0_8px_18px_-8px_rgba(9,88,117,0.5)] sm:h-[52px] sm:w-[52px]">
-                      <StatIcon className="h-5 w-5 sm:h-[22px] sm:w-[22px]" />
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#095875] text-white shadow-[0_6px_14px_-6px_rgba(9,88,117,0.45)] sm:h-10 sm:w-10">
+                      <StatIcon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
                     </span>
                     <span
-                      className="stat-counter mt-4 block font-heading text-[28px] font-extrabold leading-none tracking-[-0.025em] text-[#111827] tabular-nums sm:text-[38px] lg:text-[42px]"
+                      className="stat-counter mt-2.5 block font-heading text-[24px] font-extrabold leading-none tracking-[-0.025em] text-[#111827] tabular-nums sm:text-[30px] lg:text-[32px]"
                       data-target={stat.value}
                       data-prefix={stat.prefix || ''}
                       data-suffix={stat.suffix || ''}
@@ -329,10 +339,10 @@ export default function HomePage() {
                         : stat.value}
                       {stat.suffix || ''}
                     </span>
-                    <span className="mt-2.5 block text-[12.5px] font-semibold leading-snug text-[#095875] sm:text-[14px]">
+                    <span className="mt-1 block text-[12px] font-semibold leading-snug text-[#095875] sm:text-[13px]">
                       {stat.label}
                     </span>
-                    <span className="mt-1 hidden max-w-[210px] text-xs leading-relaxed text-slate-500 sm:block">
+                    <span className="mt-0.5 hidden max-w-[220px] text-[11px] leading-snug text-slate-500 sm:block">
                       {stat.detail}
                     </span>
                   </div>
@@ -393,89 +403,121 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Clean Editorial Bio Column */}
+            {/* Right Aesthetic Editorial Bio Column */}
             <div className="reveal-up lg:col-span-7">
-              <h2 className="font-heading text-[32px] font-extrabold leading-[1.14] tracking-[-0.025em] text-[#0c1a2b] sm:text-[38px] lg:text-[42px]">
-                About Dr. Ankur Singhal
-              </h2>
-
-              <p className="mt-4 max-w-[600px] text-[15.5px] font-semibold leading-[1.55] text-[#1e293b] sm:text-[16.5px]">
-                Orthopaedic &amp; Joint Replacement Surgeon at Ramkrishna CARE
-                Hospitals &amp; Lalganga Business Park, Raipur.
-              </p>
-
-              <div className="mt-4 max-w-[600px] space-y-4 text-[15px] leading-[1.72] text-slate-600 sm:text-[15.5px]">
-                <p>
-                  When you&rsquo;re searching for an orthopaedic specialist in
-                  Raipur, credentials matter&mdash;but so does the philosophy
-                  behind the practice: careful evaluation, honest guidance, and
-                  surgery only when it truly serves your mobility.
-                </p>
-                <p>
-                  Dr. Singhal completed his MBBS with merit honors from
-                  Government Medical College, Aurangabad (2010), followed by MS
-                  (Orthopaedics) in Mumbai (2013), ranking amongst the Top 5
-                  meritorious students in Maharashtra. After 4 years as
-                  Consultant at Shalby Hospitals, Ahmedabad, he honed his
-                  expertise through fellowships across ENDOKLINIK (Germany), the
-                  United States, and London (UK).
-                </p>
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#095875]/15 bg-[#e6f2f6]/80 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#095875]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#f39221]" aria-hidden="true" />
+                <span>About the Surgeon</span>
               </div>
 
-              {/* Clean 2-Column Bulleted Specialties */}
-              <ul className="mt-7 grid max-w-[590px] grid-cols-1 gap-x-8 gap-y-2.5 text-[14.5px] font-medium text-[#1e293b] sm:grid-cols-2">
-                {[
-                  'Knee replacement (Total & Partial)',
-                  'Revision joint replacement',
-                  'Hip replacement surgery',
-                  'Arthroscopy & sports injuries',
-                  'Minimum Cut technique',
-                  'Trauma & osteoarthritis care',
-                ].map((item) => (
-                  <li key={item} className="flex items-center gap-2.5">
-                    <span
-                      aria-hidden="true"
-                      className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#334155]"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <h2 className="mt-4 font-heading text-[32px] font-extrabold leading-[1.12] tracking-[-0.028em] text-[#063d52] sm:text-[40px] lg:text-[44px]">
+                About <span className="text-[#095875]">Dr. Ankur Singhal</span>
+              </h2>
 
-              {/* Two Minimal Credential Highlights */}
-              <div className="mt-8 flex flex-wrap items-start gap-x-12 gap-y-5 border-t border-slate-200/75 pt-6 sm:gap-x-14">
-                <div className="flex items-start gap-3">
-                  <Stethoscope className="mt-0.5 h-5 w-5 shrink-0 text-[#095875]" />
+              <p className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13.5px] font-semibold text-[#0d6d8e] sm:text-[14.5px]">
+                <span>Orthopaedic &amp; Joint Replacement Surgeon</span>
+                <span className="hidden h-1 w-1 rounded-full bg-[#f39221] sm:inline-block" aria-hidden="true" />
+                <span className="font-medium text-slate-500">
+                  Ramkrishna CARE Hospitals &amp; Lalganga Business Park, Raipur
+                </span>
+              </p>
+
+              {/* Editorial Philosophy Callout */}
+              <blockquote className="mt-5 max-w-[620px] rounded-r-2xl border-l-[3px] border-[#f39221] bg-white px-5 py-3.5 text-[14.5px] leading-[1.68] text-[#1e3545] shadow-[0_8px_24px_-18px_rgba(9,88,117,0.28)] sm:text-[15px]">
+                &ldquo;Careful evaluation, honest guidance, and surgery only when
+                it truly serves your mobility &mdash; that philosophy guides every
+                consultation.&rdquo;
+              </blockquote>
+
+              <p className="mt-4 max-w-[620px] text-[14.5px] leading-[1.72] text-slate-600 sm:text-[15px]">
+                Dr. Singhal completed his MBBS with merit honors from Government
+                Medical College, Aurangabad (2010), followed by MS (Orthopaedics)
+                in Mumbai (2013), ranking amongst the Top 5 meritorious students
+                in Maharashtra. After 4 years as Consultant at Shalby Hospitals,
+                Ahmedabad, he completed advanced fellowships across ENDOKLINIK
+                (Germany), the United States, and London (UK).
+              </p>
+
+              {/* Refined 2x3 Specialty Chips */}
+              <div className="mt-6">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                  Areas of Expertise
+                </p>
+                <ul className="mt-3 grid max-w-[620px] grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  {[
+                    'Knee replacement (Total & Partial)',
+                    'Revision joint replacement',
+                    'Hip replacement surgery',
+                    'Arthroscopy & sports injuries',
+                    'Minimum Cut technique',
+                    'Trauma & osteoarthritis care',
+                  ].map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-center gap-2.5 rounded-xl border border-[#e0ebf0] bg-white px-3.5 py-2.5 text-[13.5px] font-medium text-[#1b3342] shadow-[0_4px_14px_-12px_rgba(9,88,117,0.28)] transition-colors duration-200 hover:border-[#095875]/35 hover:bg-[#f4f9fb]"
+                    >
+                      <CheckCircle2
+                        aria-hidden="true"
+                        className="h-4 w-4 shrink-0 text-[#0d8a86]"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Paired Credential Cards */}
+              <div className="mt-6 grid max-w-[620px] grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="flex items-center gap-3.5 rounded-2xl border border-[#dce8ee] bg-white p-3.5 shadow-[0_10px_24px_-18px_rgba(9,88,117,0.3)]">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e6f2f6] text-[#095875]">
+                    <Stethoscope className="h-5 w-5" />
+                  </span>
                   <div>
-                    <p className="text-[14px] font-bold leading-snug text-[#0c1a2b]">
+                    <p className="text-[13.5px] font-bold leading-snug text-[#063d52]">
                       Consultant Surgeon
                     </p>
-                    <p className="mt-0.5 text-[12.5px] text-slate-500">
+                    <p className="mt-0.5 text-[12px] text-slate-500">
                       Ramkrishna CARE Hospitals
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-[#095875]" />
+                <div className="flex items-center gap-3.5 rounded-2xl border border-[#f5dfc5] bg-[#fffaf4] p-3.5 shadow-[0_10px_24px_-18px_rgba(243,146,33,0.3)]">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f39221]/15 text-[#c96e08]">
+                    <GraduationCap className="h-5 w-5" />
+                  </span>
                   <div>
-                    <p className="text-[14px] font-bold leading-snug text-[#0c1a2b]">
+                    <p className="text-[13.5px] font-bold leading-snug text-[#063d52]">
                       Fellowship Trained
                     </p>
-                    <p className="mt-0.5 text-[12.5px] text-slate-500">
+                    <p className="mt-0.5 text-[12px] text-slate-600">
                       Germany &bull; USA &bull; UK
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-8">
+              {/* Action Row */}
+              <div className="mt-7 flex flex-wrap items-center gap-5">
                 <Link
                   to="/about"
-                  className="group inline-flex items-center gap-2 text-[14.5px] font-bold text-[#095875] transition-colors hover:text-[#074760]"
+                  className="group btn-sheen btn-roll inline-flex items-center gap-2 rounded-full bg-[#095875] px-6 py-3 text-[12.5px] font-bold uppercase tracking-[0.06em] text-white shadow-[0_12px_26px_-10px_rgba(9,88,117,0.5)] transition hover:bg-[#074760]"
                 >
-                  <span>Read Full Profile</span>
-                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  <span className="btn-roll-window">
+                    <span className="btn-roll-track">
+                      <span className="btn-roll-text">Read Full Profile</span>
+                      <span className="btn-roll-text" aria-hidden="true">Read Full Profile</span>
+                    </span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </Link>
+
+                <Link
+                  to="/book-appointment"
+                  className="group inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#095875] transition-colors hover:text-[#f39221]"
+                >
+                  <span>Book a Consultation</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </Link>
               </div>
             </div>
@@ -536,15 +578,15 @@ export default function HomePage() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_8px_24px_-16px_rgba(12,26,43,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#095875]/35 sm:p-6"
+                  className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_8px_24px_-16px_rgba(12,26,43,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-[#e25d1d] hover:bg-[#e25d1d] hover:shadow-[0_18px_38px_-14px_rgba(226,93,29,0.48)] sm:p-6"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#095875] text-white shadow-[0_6px_14px_-6px_rgba(9,88,117,0.45)]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#fff2e8] text-[#e25d1d] transition-colors duration-300 group-hover:bg-white/20 group-hover:text-white">
                     <Icon className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-4 font-heading text-[16px] font-bold leading-snug text-[#0c1a2b] sm:text-[16.5px]">
+                  <h3 className="mt-4 font-heading text-[16px] font-bold leading-snug text-[#0c1a2b] transition-colors duration-300 group-hover:text-white sm:text-[16.5px]">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-[13.5px] leading-[1.6] text-slate-600">
+                  <p className="mt-1.5 text-[13.5px] leading-[1.6] text-slate-600 transition-colors duration-300 group-hover:text-white/90">
                     {item.desc}
                   </p>
                 </div>
@@ -587,9 +629,14 @@ export default function HomePage() {
             />
             <Link
               to="/gallery"
-              className="btn-sheen inline-flex items-center gap-2 rounded-full border border-navy-900/15 bg-white px-5 py-2.5 text-sm font-semibold text-navy-900 hover:border-teal-600 hover:text-teal-700"
+              className="btn-sheen btn-roll inline-flex items-center gap-2 rounded-full border border-navy-900/15 bg-white px-5 py-2.5 text-sm font-semibold text-navy-900 hover:border-teal-600 hover:text-teal-700"
             >
-              <span>View Full Gallery</span>
+              <span className="btn-roll-window">
+                <span className="btn-roll-track">
+                  <span className="btn-roll-text">View Full Gallery</span>
+                  <span className="btn-roll-text" aria-hidden="true">View Full Gallery</span>
+                </span>
+              </span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
