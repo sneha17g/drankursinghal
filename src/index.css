@@ -1,0 +1,364 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+
+  /* Refined Clinical Navy, Royal Blue & Soft Teal Palette */
+  --color-navy-950: #041326;
+  --color-navy-900: #071f3d;
+  --color-navy-800: #0c2e59;
+  --color-navy-700: #134074;
+
+  --color-medical-600: #0f5da8;
+  --color-medical-500: #1875cc;
+  --color-medical-400: #3d94e0;
+  --color-medical-100: #e6f2fc;
+  --color-medical-50: #f2f8fe;
+
+  --color-teal-700: #0a6e6b;
+  --color-teal-600: #0d8a86;
+  --color-teal-500: #12a59f;
+  --color-teal-400: #2bc2bc;
+  --color-teal-100: #dff6f5;
+  --color-teal-50: #f0fbfa;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #0f172a;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Custom subtle surfaces & gradients */
+.bg-clinical-mesh {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(18, 165, 159, 0.065), transparent 36%),
+    radial-gradient(circle at 92% 18%, rgba(15, 93, 168, 0.07), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(223, 246, 245, 0.35), transparent 45%);
+}
+
+.bg-navy-mesh {
+  background-color: #071f3d;
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(18, 165, 159, 0.18), transparent 42%),
+    radial-gradient(circle at 88% 80%, rgba(24, 117, 204, 0.22), transparent 45%);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.card-elevated {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow: 0 1px 2px rgba(7, 31, 61, 0.03), 0 12px 32px -12px rgba(7, 31, 61, 0.08);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease;
+}
+
+.card-elevated:hover {
+  transform: translateY(-5px);
+  border-color: rgba(13, 138, 134, 0.25);
+  box-shadow: 0 4px 10px rgba(7, 31, 61, 0.05), 0 24px 48px -16px rgba(7, 31, 61, 0.14);
+}
+
+/* Modern CSS micro-animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes shimmerSlide {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 7s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 4s ease-in-out infinite;
+}
+
+/* Button sheen hover effect */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background-color 0.25s ease;
+}
+
+/* CSS Rolling Text Button Animation */
+.btn-roll-window {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  height: 1.35em;
+  line-height: 1.35em;
+  vertical-align: middle;
+}
+
+.btn-roll-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-roll-text {
+  display: block;
+  height: 1.35em;
+  line-height: 1.35em;
+  white-space: nowrap;
+}
+
+.group:hover .btn-roll-track,
+.btn-roll:hover .btn-roll-track {
+  transform: translateY(-50%);
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: translateX(-120%);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(260%);
+}
+
+.btn-sheen:hover {
+  transform: translateY(-1px);
+}
+
+.btn-sheen:active {
+  transform: translateY(0px) scale(0.98);
+}
+
+/* Image zoom wrapper */
+.img-zoom {
+  overflow: hidden;
+}
+
+.img-zoom img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.img-zoom:hover img,
+.group:hover .img-zoom img {
+  transform: scale(1.06);
+}
+
+/* Center-out sliding hairline + rolling text hover (no background tint) */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  height: 2px;
+  width: 0%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #0f5da8, #0d8a86);
+  border-radius: 999px;
+  opacity: 0;
+  transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.25s ease;
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline.active::after {
+  width: calc(100% - 14px);
+  opacity: 1;
+}
+
+/* Navbar hover rolling text track */
+.nav-roll-window {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.35em;
+  line-height: 1.35em;
+  vertical-align: middle;
+}
+
+.nav-roll-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-roll-text {
+  display: block;
+  height: 1.35em;
+  line-height: 1.35em;
+  white-space: nowrap;
+}
+
+.nav-roll-text-alt {
+  color: #0d8a86;
+}
+
+.nav-click-anim:hover .nav-roll-track {
+  transform: translateY(-50%);
+}
+
+/* Navbar click lift animation (no background tint on hover/click) */
+@keyframes navLiftUp {
+  0% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.nav-click-anim {
+  position: relative;
+  background-color: transparent !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.25s ease;
+}
+
+.nav-click-anim:hover {
+  background-color: transparent !important;
+}
+
+.nav-click-anim:active {
+  transform: translateY(-4px);
+}
+
+.nav-click-anim.is-clicked {
+  background-color: transparent !important;
+  animation: navLiftUp 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Mobile drawer entrance & link stagger */
+@keyframes mobileDrawerSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-drawer-anim {
+  animation: mobileDrawerSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes mobileItemIn {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.mobile-item-anim {
+  opacity: 0;
+  animation: mobileItemIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Dropdown panel transition */
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-dropdown {
+  animation: dropdownIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Hide scrollbars cleanly where needed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Focus ring accessibility */
+:focus-visible {
+  outline: 2px solid #0d8a86;
+  outline-offset: 2px;
+}
+
+/* Subtle dot pattern for editorial backgrounds */
+.bg-dot-subtle {
+  background-image: radial-gradient(rgba(7, 31, 61, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
