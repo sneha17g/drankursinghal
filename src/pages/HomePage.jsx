@@ -146,33 +146,36 @@ export default function HomePage() {
   return (
     <div ref={pageRef} className="overflow-x-clip bg-white">
       {/* 1. CLEAN CLINICAL HERO SECTION (matches reference layout) */}
-      <section className="hero-section font-hero-satoshi relative overflow-hidden bg-white pt-4 sm:pt-6 lg:pt-2">
+      <section className="hero-section font-hero-satoshi relative overflow-hidden bg-white pt-3 sm:pt-6 lg:pt-2">
         <div className="relative mx-auto w-full max-w-[1340px] px-4 sm:px-6 lg:px-8">
-          <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-4">
+          <div className="grid items-end gap-5 lg:grid-cols-12 lg:gap-4">
             {/* Left Content Column */}
-            <div className="relative z-20 flex flex-col justify-center pb-2 pt-3 sm:pb-6 sm:pt-8 lg:col-span-5 lg:self-center lg:py-16 xl:py-20">
-              <p className="hero-stagger text-[11px] font-semibold uppercase leading-[1.6] tracking-[0.06em] text-[#095875] sm:text-[12.5px]">
-                Joint Replacement, Arthroscopy &amp; Revision
-                <br className="hidden sm:block" />{' '}Surgeon in Raipur
+            <div className="relative z-20 flex flex-col items-center justify-center pb-1 pt-2 text-center sm:pb-5 sm:pt-6 lg:col-span-5 lg:items-start lg:self-center lg:py-16 lg:text-left xl:py-20">
+              <p className="hero-stagger inline-flex items-center gap-1.5 rounded-full border border-[#095875]/15 bg-[#f0f7fa] px-3 py-1 text-[10.5px] font-semibold uppercase leading-tight tracking-[0.06em] text-[#095875] sm:text-[12px] lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:text-[12.5px] lg:leading-[1.6]">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#e25d1d] lg:hidden" aria-hidden="true" />
+                <span>
+                  Joint Replacement, Arthroscopy &amp; Revision
+                  <br className="hidden lg:block" />{' '}Surgeon in Raipur
+                </span>
               </p>
 
-              <h1 className="hero-stagger mt-3.5 text-[30px] font-bold leading-[1.13] tracking-[-0.025em] text-[#111827] sm:text-[40px] lg:text-[37px] xl:text-[44px]">
+              <h1 className="hero-stagger mt-3 max-w-[520px] text-[27px] font-bold leading-[1.16] tracking-[-0.025em] text-[#111827] sm:text-[40px] lg:mt-3.5 lg:max-w-none lg:text-[37px] lg:leading-[1.13] xl:text-[44px]">
                 Advanced Knee &amp; Hip Replacement with{' '}
                 <span className="text-[#095875]">Faster Recovery</span> and{' '}
                 <span className="text-[#095875]">Minimum Cut Precision</span>
               </h1>
 
-              <p className="hero-stagger mt-5 max-w-[485px] text-[14.5px] leading-[1.68] text-slate-600 sm:text-[15.5px]">
+              <p className="hero-stagger mt-3.5 max-w-[460px] text-[13.5px] leading-[1.62] text-slate-600 sm:mt-4 sm:text-[15px] lg:mt-5 lg:max-w-[485px] lg:text-[15.5px] lg:leading-[1.68]">
                 Dr. Ankur Arun Singhal (MBBS, MS Orthopaedics) consults at Ramkrishna CARE
                 Hospitals and Lalganga Business Park, Raipur, with fellowship-trained
                 expertise in knee and hip replacement, Minimum Cut technique, partial knee
                 replacement, arthroscopy, revision joint surgery, and trauma care.
               </p>
 
-              <div className="hero-stagger mt-7 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-3.5">
+              <div className="hero-stagger mt-5 grid w-full max-w-[380px] grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-3.5 lg:mt-8 lg:justify-start">
                 <Link
                   to="/book-appointment"
-                  className="btn-sheen btn-roll inline-flex items-center justify-center rounded-full bg-[#095875] px-6 py-3 text-[12px] font-bold uppercase tracking-[0.06em] text-white shadow-[0_12px_26px_-10px_rgba(9,88,117,0.55)] transition hover:bg-[#074760] sm:px-7 sm:py-3.5 sm:text-[12.5px]"
+                  className="btn-sheen btn-roll inline-flex items-center justify-center rounded-full bg-[#095875] px-3 py-3 text-[11px] font-bold uppercase tracking-[0.05em] text-white shadow-[0_12px_26px_-10px_rgba(9,88,117,0.55)] transition hover:bg-[#074760] sm:px-7 sm:py-3.5 sm:text-[12.5px] sm:tracking-[0.06em]"
                 >
                   <span className="btn-roll-window">
                     <span className="btn-roll-track">
@@ -183,7 +186,7 @@ export default function HomePage() {
                 </Link>
                 <a
                   href={`tel:${DOCTOR_INFO.contact.clinicPhoneDial}`}
-                  className="btn-sheen btn-roll inline-flex items-center justify-center rounded-full border border-[#095875] bg-white px-6 py-3 text-[12px] font-bold uppercase tracking-[0.06em] text-[#095875] transition hover:bg-[#f3f9fb] sm:px-7 sm:py-3.5 sm:text-[12.5px]"
+                  className="btn-sheen btn-roll inline-flex items-center justify-center rounded-full border border-[#095875] bg-white px-3 py-3 text-[11px] font-bold uppercase tracking-[0.05em] text-[#095875] transition hover:bg-[#f3f9fb] sm:px-7 sm:py-3.5 sm:text-[12.5px] sm:tracking-[0.06em]"
                 >
                   <span className="btn-roll-window">
                     <span className="btn-roll-track">
@@ -196,11 +199,11 @@ export default function HomePage() {
             </div>
 
             {/* Center-Right Layered Stage: 3D Translucent Knee + Doctor Cutout + Pillar Cards */}
-            <div className="hero-image-frame relative flex min-h-[360px] w-full items-end justify-center overflow-hidden sm:min-h-[470px] lg:col-span-7 lg:min-h-[545px] lg:justify-start lg:overflow-visible xl:min-h-[600px]">
+            <div className="hero-image-frame relative flex min-h-[305px] w-full items-end justify-center overflow-hidden rounded-3xl border border-[#dceaf0] bg-gradient-to-b from-[#f0f7fa] via-[#e6f2f6]/70 to-white px-3 pt-4 sm:min-h-[430px] lg:col-span-7 lg:min-h-[545px] lg:justify-start lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-none lg:px-0 lg:pt-0 xl:min-h-[600px]">
               {/* Subtle soft white-to-ice backlight halo behind knee */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-8 left-1/2 h-[300px] w-[300px] -translate-x-1/4 rounded-full bg-[#e6f2f6]/80 blur-3xl sm:h-[420px] sm:w-[420px] lg:left-[56%] lg:h-[480px] lg:w-[480px] lg:-translate-x-1/2"
+                className="pointer-events-none absolute bottom-6 left-1/2 h-[250px] w-[250px] -translate-x-1/2 rounded-full bg-[#d9ecf3]/80 blur-3xl sm:h-[380px] sm:w-[380px] lg:bottom-8 lg:left-[56%] lg:h-[480px] lg:w-[480px] lg:bg-[#e6f2f6]/80"
               />
 
               {/* Translucent 3D Anatomical Knee Joint behind Doctor */}
@@ -208,7 +211,7 @@ export default function HomePage() {
                 src={IMAGES.heroKnee3d}
                 alt=""
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 left-[54%] z-0 h-[100%] w-auto max-w-none origin-bottom -translate-x-[36%] -rotate-[10deg] select-none object-contain opacity-95 sm:h-[106%] lg:left-[56%] lg:h-[116%] lg:-translate-x-1/2 xl:left-[57%] xl:h-[120%]"
+                className="pointer-events-none absolute bottom-0 left-[58%] z-0 h-[92%] w-auto max-w-none origin-bottom -translate-x-[38%] -rotate-[8deg] select-none object-contain opacity-80 sm:h-[100%] lg:left-[56%] lg:h-[116%] lg:-translate-x-1/2 lg:-rotate-[10deg] lg:opacity-95 xl:left-[57%] xl:h-[120%]"
               />
 
               {/* Current Hero Doctor Portrait (cut-suit.webp) resting flush on stats border */}
@@ -217,7 +220,7 @@ export default function HomePage() {
                   src={IMAGES.doctorCutSuit}
                   alt={DOCTOR_INFO.name}
                   fetchPriority="high"
-                  className="hero-parallax-img block h-[360px] w-auto max-w-full object-contain object-bottom drop-shadow-[0_14px_26px_rgba(9,88,117,0.14)] sm:h-[465px] lg:h-[515px] xl:h-[575px]"
+                  className="hero-parallax-img block h-[300px] w-auto max-w-full object-contain object-bottom drop-shadow-[0_14px_26px_rgba(9,88,117,0.14)] sm:h-[420px] lg:h-[515px] xl:h-[575px]"
                 />
               </div>
 
@@ -265,8 +268,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Mobile / Tablet 2x2 Pillar Cards */}
-          <div className="relative z-20 mb-5 mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:hidden">
+          {/* Mobile / Tablet Compact 2x2 Pillar Cards */}
+          <div className="relative z-20 mb-4 mt-3 grid grid-cols-2 gap-2 sm:gap-2.5 lg:hidden">
             {[
               {
                 label: 'Minimum Cut Precision',
@@ -294,12 +297,12 @@ export default function HomePage() {
                 <Link
                   key={pillar.label}
                   to={pillar.to}
-                  className="flex items-center gap-3 rounded-xl border border-slate-200/80 border-l-[4px] border-l-[#095875] bg-white px-4 py-3 shadow-[0_8px_22px_-10px_rgba(9,88,117,0.14)]"
+                  className="flex items-center gap-2.5 rounded-xl border border-slate-200/80 border-l-[3px] border-l-[#095875] bg-white px-3 py-2.5 shadow-[0_6px_18px_-10px_rgba(9,88,117,0.16)] sm:gap-3 sm:px-4 sm:py-3"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#095875] text-white">
-                    <Icon className="h-[18px] w-[18px]" />
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#095875] text-white sm:h-9 sm:w-9">
+                    <Icon className="h-4 w-4" />
                   </span>
-                  <span className="text-[13.5px] font-bold text-[#111827]">
+                  <span className="text-[11.5px] font-bold leading-tight text-[#111827] sm:text-[13px]">
                     {pillar.label}
                   </span>
                 </Link>
