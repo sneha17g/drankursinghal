@@ -1,9 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap, REVEAL_EASE } from '../../utils/gsap';
-import Breadcrumb from './Breadcrumb';
 
 export default function PageHero({
-  breadcrumbs = [],
   eyebrow,
   title,
   highlight,
@@ -61,15 +59,7 @@ export default function PageHero({
       {/* Thin architectural vertical accent bar on left */}
       <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-teal-500 via-medical-500 to-transparent opacity-70" />
 
-      <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 sm:pb-14 sm:pt-10 lg:px-8 lg:pb-16 lg:pt-11">
-        {/* Top Row: Breadcrumb + Minimal Line */}
-        {breadcrumbs.length > 0 && (
-          <div className="ph-stagger mb-7 flex items-center gap-4">
-            <Breadcrumb theme="light" items={breadcrumbs} />
-            <div className="hidden h-px flex-1 bg-slate-200/90 sm:block" />
-          </div>
-        )}
-
+      <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-10 sm:px-6 sm:pb-14 sm:pt-12 lg:px-8 lg:pb-16 lg:pt-14">
         <div
           className={`grid items-center gap-10 lg:gap-14 ${
             rightContent ? 'lg:grid-cols-12' : ''
@@ -89,9 +79,7 @@ export default function PageHero({
             <h1 className="ph-stagger text-4xl font-extrabold leading-[1.08] tracking-tight text-navy-900 sm:text-5xl lg:text-[54px]">
               {title}{' '}
               {highlight && (
-                <span
-                  className="font-serif font-medium italic text-teal-700"
-                >
+                <span className="not-italic text-teal-700">
                   {highlight}
                 </span>
               )}

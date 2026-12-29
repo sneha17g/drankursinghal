@@ -34,10 +34,15 @@ export default function ContactCTA({
                 </AppointmentButton>
                 <a
                   href={`tel:${DOCTOR_INFO.contact.phoneDial}`}
-                  className="btn-sheen inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-6 py-3.5 text-[15px] font-semibold text-white backdrop-blur-sm hover:bg-white/20"
+                  className="btn-sheen btn-roll inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-6 py-3.5 text-[15px] font-semibold text-white backdrop-blur-sm hover:bg-white/20"
                 >
                   <Phone className="h-4 w-4 text-teal-300" />
-                  <span>{DOCTOR_INFO.contact.phone}</span>
+                  <span className="btn-roll-window">
+                    <span className="btn-roll-track">
+                      <span className="btn-roll-text">{DOCTOR_INFO.contact.phone}</span>
+                      <span className="btn-roll-text" aria-hidden="true">{DOCTOR_INFO.contact.phone}</span>
+                    </span>
+                  </span>
                 </a>
               </div>
             </div>

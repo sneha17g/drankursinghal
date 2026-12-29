@@ -108,10 +108,15 @@ export default function BookAppointmentPage() {
                   <div className="mt-8 flex flex-wrap gap-4">
                     <a
                       href={`tel:${DOCTOR_INFO.contact.phoneDial}`}
-                      className="btn-sheen inline-flex items-center gap-2 rounded-full bg-teal-600 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-700"
+                      className="btn-sheen btn-roll inline-flex items-center gap-2 rounded-full bg-teal-600 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-700"
                     >
                       <Phone className="h-4 w-4" />
-                      <span>Call Hospital Desk</span>
+                      <span className="btn-roll-window">
+                        <span className="btn-roll-track">
+                          <span className="btn-roll-text">Call Hospital Desk</span>
+                          <span className="btn-roll-text" aria-hidden="true">Call Hospital Desk</span>
+                        </span>
+                      </span>
                     </a>
                     <button
                       type="button"
@@ -273,10 +278,15 @@ export default function BookAppointmentPage() {
 
                   <button
                     type="submit"
-                    className="btn-sheen inline-flex w-full items-center justify-center gap-2 rounded-full bg-teal-600 px-8 py-4 text-[15px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(13,138,134,0.55)] hover:bg-teal-700 sm:w-auto cursor-pointer"
+                    className="btn-sheen btn-roll inline-flex w-full items-center justify-center gap-2 rounded-full bg-teal-600 px-8 py-4 text-[15px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(13,138,134,0.55)] hover:bg-teal-700 sm:w-auto cursor-pointer"
                   >
                     <Calendar className="h-4.5 w-4.5" />
-                    <span>Request Appointment Slot</span>
+                    <span className="btn-roll-window">
+                      <span className="btn-roll-track">
+                        <span className="btn-roll-text">Request Appointment Slot</span>
+                        <span className="btn-roll-text" aria-hidden="true">Request Appointment Slot</span>
+                      </span>
+                    </span>
                   </button>
                 </form>
               )}

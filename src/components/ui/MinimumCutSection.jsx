@@ -329,10 +329,15 @@ export default function MinimumCutSection() {
             <div className="mt-3 flex flex-wrap items-center gap-4 px-1">
               <Link
                 to="/book-appointment"
-                className="btn-sheen inline-flex items-center gap-2 rounded-full bg-[#095875] px-6 py-3 text-[12.5px] font-bold uppercase tracking-[0.06em] text-white shadow-[0_12px_26px_-10px_rgba(9,88,117,0.5)] transition hover:bg-[#074760]"
+                className="btn-sheen btn-roll inline-flex items-center gap-2 rounded-full bg-[#095875] px-6 py-3 text-[12.5px] font-bold uppercase tracking-[0.06em] text-white shadow-[0_12px_26px_-10px_rgba(9,88,117,0.5)] transition hover:bg-[#074760]"
               >
                 <Calendar className="h-4 w-4" />
-                <span>Discuss With Dr. Singhal</span>
+                <span className="btn-roll-window">
+                  <span className="btn-roll-track">
+                    <span className="btn-roll-text">Discuss With Dr. Singhal</span>
+                    <span className="btn-roll-text" aria-hidden="true">Discuss With Dr. Singhal</span>
+                  </span>
+                </span>
               </Link>
               <span className="text-[12.5px] text-slate-500">
                 Suitability &amp; recovery vary per patient.

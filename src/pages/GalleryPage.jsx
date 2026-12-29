@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { X, ZoomIn } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Camera, X, ZoomIn } from 'lucide-react';
 import PageHero from '../components/ui/PageHero';
 import ContactCTA from '../components/ui/ContactCTA';
 import { GALLERY_ITEMS, IMAGES } from '../data/doctorData';
@@ -18,6 +18,48 @@ const CATEGORIES = [
 export default function GalleryPage() {
   const [filter, setFilter] = useState('All');
   const [active, setActive] = useState(null);
+  const tabsRef = useRef(null);
+  const pauseAutoRef = useRef(0);
+
+  useEffect(() => {
+    const el = tabsRef.current;
+    if (!el) return undefined;
+
+    let rafId = null;
+    let direction = 1;
+    let lastTime = performance.now();
+    const speedPxPerSec = 28;
+
+    const tick = (now) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      const isMobile = window.innerWidth < 640;
+      const maxScroll = el.scrollWidth - el.clientWidth;
+
+      if (isMobile && maxScroll > 8 && now > pauseAutoRef.current && !document.hidden) {
+        const next = el.scrollLeft + direction * speedPxPerSec * dt;
+        if (next >= maxScroll) {
+          el.scrollLeft = maxScroll;
+          direction = -1;
+          pauseAutoRef.current = now + 900;
+        } else if (next <= 0) {
+          el.scrollLeft = 0;
+          direction = 1;
+          pauseAutoRef.current = now + 900;
+        } else {
+          el.scrollLeft = next;
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   const items =
     filter === 'All'
@@ -41,26 +83,74 @@ export default function GalleryPage() {
             />
           </div>
         }
-      >
-        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setFilter(cat)}
-              className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition-all cursor-pointer sm:text-sm ${
-                filter === cat
-                  ? 'bg-navy-900 text-white shadow-sm'
-                  : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-600 hover:text-teal-700'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-      </PageHero>
+      />
 
-      <section className="py-11 sm:py-14">
+      {/* Clean Centered Showcase Header + Pill Filter Tabs (outside Hero) */}
+      <section className="bg-white pt-12 pb-2 sm:pt-16 sm:pb-4">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#f7d8c6] bg-[#fff5ef] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#e25d1d]">
+              <Camera className="h-3.5 w-3.5" />
+              <span>Clinical &amp; Surgical Showcase</span>
+            </div>
+
+            <h2 className="mt-4 font-heading text-[30px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#0c1a2b] sm:text-[40px] lg:text-[44px]">
+              Visual Insights Into Our{' '}
+              <span className="text-[#e25d1d]">Orthopaedic Care</span>
+            </h2>
+
+            <p className="mx-auto mt-3.5 max-w-2xl text-[14.5px] leading-[1.68] text-slate-600 sm:text-[16px]">
+              Explore state-of-the-art surgical facilities, patient recovery
+              highlights, and clinical milestones under Dr. Ankur Singhal.
+            </p>
+          </div>
+
+          <div
+            ref={tabsRef}
+            role="tablist"
+            aria-label="Gallery categories"
+            onTouchStart={() => {
+              pauseAutoRef.current = performance.now() + 3500;
+            }}
+            onPointerDown={() => {
+              pauseAutoRef.current = performance.now() + 3500;
+            }}
+            className="no-scrollbar mt-7 flex items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center sm:gap-2 sm:overflow-visible"
+          >
+            {CATEGORIES.map((cat) => {
+              const isSelected = filter === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={(e) => {
+                    setFilter(cat);
+                    pauseAutoRef.current = performance.now() + 3500;
+                    if (window.innerWidth < 640) {
+                      e.currentTarget.scrollIntoView({
+                        behavior: 'smooth',
+                        inline: 'center',
+                        block: 'nearest',
+                      });
+                    }
+                  }}
+                  className={`shrink-0 cursor-pointer rounded-full px-4 py-2 text-[13px] font-bold transition-all duration-200 sm:px-5 sm:py-2.5 sm:text-[13.5px] ${
+                    isSelected
+                      ? 'bg-[#e25d1d] text-white shadow-[0_8px_20px_-8px_rgba(226,93,29,0.55)]'
+                      : 'border border-slate-200/90 bg-white text-[#0f2238] shadow-[0_2px_8px_-4px_rgba(15,34,56,0.06)] hover:border-[#e25d1d]/50 hover:text-[#e25d1d]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-8 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((item) => (
