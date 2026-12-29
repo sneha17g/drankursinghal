@@ -23,6 +23,14 @@
   --color-teal-400: #2bc2bc;
   --color-teal-100: #dff6f5;
   --color-teal-50: #f0fbfa;
+
+  /* Hero Clinical Ocean-Teal Palette (matches reference architecture) */
+  --color-brand-800: #063d52;
+  --color-brand-700: #074760;
+  --color-brand-600: #095875;
+  --color-brand-500: #0d6d8e;
+  --color-brand-100: #e6f2f6;
+  --color-brand-50: #f3f9fb;
 }
 
 @layer base {
@@ -131,6 +139,32 @@
 
 .animate-pulse-soft {
   animation: pulseSoft 4s ease-in-out infinite;
+}
+
+@keyframes holoSpin {
+  from {
+    transform: translate(-50%, -50%) rotateX(74deg) rotateZ(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotateX(74deg) rotateZ(360deg);
+  }
+}
+
+.animate-holo-spin {
+  animation: holoSpin 20s linear infinite;
+}
+
+@keyframes holoFloat {
+  0%, 100% {
+    transform: translateZ(26px) translateY(0px);
+  }
+  50% {
+    transform: translateZ(26px) translateY(-6px);
+  }
+}
+
+.animate-holo-float {
+  animation: holoFloat 5s ease-in-out infinite;
 }
 
 /* Button sheen hover effect */

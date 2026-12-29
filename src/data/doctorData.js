@@ -11,6 +11,12 @@ import {
 } from 'lucide-react';
 
 import emblemLogo from '../assets/images/emblem.webp';
+import heroKnee3d from '../assets/images/hero-knee-3d.webp';
+import bodyMap from '../assets/images/body-map.webp';
+import mctS0 from '../assets/images/mct-s0.webp';
+import mctS1 from '../assets/images/mct-s1.webp';
+import mctS2 from '../assets/images/mct-s2.webp';
+import mctS3 from '../assets/images/mct-s3.webp';
 import drPortrait from '../assets/images/dr-portrait.webp';
 import drCutSuit from '../assets/images/cut-suit.webp';
 import drCutScrubs from '../assets/images/cut-scrubs.webp';
@@ -32,6 +38,9 @@ import hospitalAtrium from '../assets/images/hospital-atrium.jpg';
 
 export const IMAGES = {
   logo: emblemLogo,
+  heroKnee3d,
+  bodyMap,
+  mctSprites: [mctS0, mctS1, mctS2, mctS3],
   doctorHero: drPortrait,
   doctorCutSuit: drCutSuit,
   doctorCutScrubs: drCutScrubs,
