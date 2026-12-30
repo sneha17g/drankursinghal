@@ -1,37 +1,82 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 import { Phone } from 'lucide-react';
 import Header from './Header';
 import Footer from './Footer';
 import { DOCTOR_INFO } from '../../data/doctorData';
-import { initHeadingScrollReveals, ScrollTrigger } from '../../utils/gsap';
+import { gsap, initHeadingScrollReveals, ScrollTrigger } from '../../utils/gsap';
 
-function ScrollToTop() {
+function ScrollToTop({ lenisRef }) {
   const { pathname, hash } = useLocation();
   useEffect(() => {
+    const lenis = lenisRef.current;
     if (hash) {
-      const target = document.getElementById(hash.slice(1));
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
-      const timer = setTimeout(() => {
-        document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
-      }, 150);
+      const scrollToHash = () => {
+        const target = document.getElementById(hash.slice(1));
+        if (!target) return false;
+        if (lenis) {
+          lenis.scrollTo(target, { offset: -80 });
+        } else {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+        return true;
+      };
+      if (scrollToHash()) return;
+      const timer = setTimeout(scrollToHash, 150);
       return () => clearTimeout(timer);
     }
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [pathname, hash]);
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, [pathname, hash, lenisRef]);
   return null;
 }
 
 export default function Layout({ children }) {
   const { pathname } = useLocation();
   const mainRef = useRef(null);
+  const lenisRef = useRef(null);
   const whatsappNumber = DOCTOR_INFO.contact.clinicPhoneDial.replace(/\D/g, '');
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     'Hello Dr. Ankur Singhal, I would like to book a consultation.',
   )}`;
+
+  // Initialize buttery smooth scrolling with Lenis synced to GSAP ScrollTrigger
+  useEffect(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return undefined;
+    }
+
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.2,
+    });
+    lenisRef.current = lenis;
+
+    lenis.on('scroll', ScrollTrigger.update);
+
+    const onTick = (time) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(onTick);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(onTick);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
     let cleanup = () => {};
@@ -47,7 +92,7 @@ export default function Layout({ children }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-slate-900">
-      <ScrollToTop />
+      <ScrollToTop lenisRef={lenisRef} />
       <Header />
       <main ref={mainRef} className="flex-1">{children}</main>
       <Footer />
