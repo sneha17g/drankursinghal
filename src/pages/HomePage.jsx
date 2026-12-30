@@ -10,7 +10,6 @@ import {
   GraduationCap,
   MapPin,
   Phone,
-  Quote,
   Scissors,
   ShieldCheck,
   Stethoscope,
@@ -21,6 +20,7 @@ import AppointmentButton from '../components/ui/AppointmentButton';
 import TreatmentsCarousel from '../components/ui/TreatmentsCarousel';
 import ConditionsTreatedSection from '../components/ui/ConditionsTreatedSection';
 import MinimumCutSection from '../components/ui/MinimumCutSection';
+import TestimonialSlider from '../components/ui/TestimonialSlider';
 import BlogCard from '../components/ui/BlogCard';
 import {
   BLOG_POSTS,
@@ -619,31 +619,8 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="stagger-grid mt-10 grid gap-6 md:grid-cols-3">
-            {TESTIMONIALS.slice(0, 3).map((story) => (
-              <figure
-                key={story.name}
-                className="stagger-item flex flex-col justify-between rounded-[22px] border border-slate-200/80 bg-white p-7 shadow-[0_14px_34px_-22px_rgba(7,20,34,0.12)]"
-              >
-                <div>
-                  <Quote className="h-6 w-6 text-[#0d8a86]/60" aria-hidden="true" />
-                  <blockquote className="mt-4 text-[14.5px] leading-[1.72] text-slate-700">
-                    &ldquo;{story.quote}&rdquo;
-                  </blockquote>
-                </div>
-                <figcaption className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#071422] text-[12px] font-bold text-teal-300">
-                    {story.initials}
-                  </span>
-                  <div>
-                    <p className="text-[14px] font-bold text-[#071422]">{story.name}</p>
-                    <p className="text-[12px] text-slate-500">
-                      {story.procedure} &bull; {story.location}
-                    </p>
-                  </div>
-                </figcaption>
-              </figure>
-            ))}
+          <div className="reveal-up mt-10">
+            <TestimonialSlider items={TESTIMONIALS} autoPlayMs={3500} />
           </div>
         </div>
       </section>
@@ -672,12 +649,12 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="stagger-grid mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="stagger-grid no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-12">
             {facilityGallery.map((item, idx) => (
               <Link
                 key={item.id}
                 to="/gallery"
-                className={`stagger-item group relative overflow-hidden rounded-[24px] img-zoom ${
+                className={`stagger-item group relative w-[82vw] shrink-0 snap-center overflow-hidden rounded-[24px] img-zoom sm:w-auto ${
                   idx === 0 || idx === 3
                     ? 'lg:col-span-7'
                     : 'lg:col-span-5'

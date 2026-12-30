@@ -86,7 +86,7 @@ export default function TestimonialSlider({ items = [], autoPlayMs = 4200 }) {
       </div>
 
       {/* Controls: Prev / Dots / Next */}
-      <div className="mt-7 flex items-center justify-between gap-4">
+      <div className="mt-7 flex items-center justify-center gap-4 md:justify-between">
         {/* Dot Indicators */}
         <div className="flex items-center gap-2">
           {Array.from({ length: maxIndex + 1 }).map((_, i) => {
@@ -107,8 +107,8 @@ export default function TestimonialSlider({ items = [], autoPlayMs = 4200 }) {
           })}
         </div>
 
-        {/* Arrow Buttons */}
-        <div className="flex items-center gap-2.5">
+        {/* Arrow Buttons (hidden on mobile) */}
+        <div className="hidden items-center gap-2.5 md:flex">
           <button
             type="button"
             onClick={prev}
